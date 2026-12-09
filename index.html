@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2a4a">
+<title>Cyclones Meets</title>
+<style>
+:root{--navy:#0b2a4a;--pool:#0e8fd6;--pool-soft:#e3f3fc;--bg:#f2f6fa;--card:#fff;--ink:#11263a;--mute:#5d7285;--line:#d5e0ea;
+--go:#12925a;--go-soft:#dff5ea;--no:#c8372d;--no-soft:#fde8e6;--wait:#b97700;--wait-soft:#fff1cf;
+--bobby:#1668e3;--aiden:#e97a00;--linda:#8a3ffc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--navy);color:#fff;padding:14px max(16px,env(safe-area-inset-left)) 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{font-size:19px;margin:0;flex:1;letter-spacing:.2px}
+header .who{font-size:13px;opacity:.85}
+header button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px}
+.lanes{height:6px;background:repeating-linear-gradient(90deg,var(--pool) 0 18px,#fff 18px 36px,#e23b3b 36px 54px,#fff 54px 72px)}
+main{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 110px}
+h2{font-size:20px;margin:6px 0 12px}
+h3{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card.open{border-color:var(--pool);box-shadow:0 2px 10px rgba(14,143,214,.15)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.mute{color:var(--mute);font-size:14px}
+.datebox{width:58px;flex:none;border-radius:10px;background:var(--navy);color:#fff;text-align:center;padding:6px 0;line-height:1.1}
+.datebox b{display:block;font-size:22px}.datebox span{font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.pill.new{background:#e23b3b;color:#fff}.pill.wait{background:var(--wait-soft);color:var(--wait)}
+.pill.ok{background:var(--go-soft);color:var(--go)}.pill.no{background:var(--no-soft);color:var(--no)}.pill.none{background:#e9eef3;color:var(--mute)}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;background:var(--pool);color:#fff;cursor:pointer;min-height:44px}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.small{padding:7px 12px;min-height:36px;font-size:14px}
+.btn.go{background:var(--go)}.btn.danger{background:#fff;color:var(--no);border:1.5px solid var(--no)}
+.btn:disabled{opacity:.5}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.yn button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px;font-weight:700;min-height:52px;cursor:pointer}
+.yn .y.on{background:var(--go);border-color:var(--go);color:#fff}.yn .n.on{background:var(--no);border-color:var(--no);color:#fff}
+.sess{border-left:6px solid var(--c,var(--line));background:#f8fbfd;border-radius:10px;padding:10px 12px;margin:10px 0}
+.sess .t{font-weight:700}
+.coach{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c)}
+.coach svg{width:18px;height:18px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-weight:600;cursor:pointer;min-height:42px;text-align:left}
+.chip small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.chip.on{background:var(--pool);border-color:var(--pool);color:#fff}.chip.on small{color:#dff1fb}
+.chip.tiny{padding:5px 8px;min-height:32px;font-size:13px}
+label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:#fff;min-height:44px}
+textarea{min-height:90px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(14,143,214,.4);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kid{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.kid:first-of-type{border-top:0;padding-top:0}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;max-width:220px;border:0;background:none;padding:8px 4px 10px;font-size:12px;font-weight:700;color:var(--mute);cursor:pointer;position:relative}
+nav button svg{display:block;margin:0 auto 2px;width:26px;height:26px}
+nav button.on{color:var(--pool)}
+nav .dot{position:absolute;top:4px;left:calc(50% + 8px);background:#e23b3b;color:#fff;border-radius:999px;font-size:11px;min-width:18px;padding:0 5px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:9;max-width:90vw;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+pre{background:#0b2a4a;color:#e8f4ff;padding:12px;border-radius:10px;white-space:pre-wrap;font-size:13px;margin:8px 0}
+.auth{max-width:420px;margin:24px auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e3eaf1;border-radius:12px;padding:4px;margin-bottom:8px}
+.tabs button{border:0;border-radius:9px;padding:10px;font-weight:700;background:none;cursor:pointer}.tabs button.on{background:#fff}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.err{color:var(--no);font-weight:600;font-size:14px;margin-top:8px}
+@media (max-width:480px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"><main><p class="mute">Loading…</p></main></div>
+<div id="toast" hidden></div>
+<script src="supabase.js"></script>
+<script>
+const SB_URL='https://chxomktkberilqpijyuy.supabase.co', SB_KEY='sb_publishable_NVb99Bc00U9qCzmbJvD2SA_8xr_ID6f';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const STROKES={Free:[25,50,100,200,500,1000,1650],Back:[25,50,100,200],Breast:[25,50,100,200],Fly:[25,50,100,200],IM:[100,200,400]};
+const EVENTS=Object.entries(STROKES).flatMap(([s,ds])=>ds.map(d=>d+' '+s));
+const COACHES={Bobby:{c:'var(--bobby)',shape:'<circle cx="9" cy="9" r="8"/>'},Aiden:{c:'var(--aiden)',shape:'<path d="M9 1 17 17H1z"/>'},Linda:{c:'var(--linda)',shape:'<rect x="1.5" y="1.5" width="15" height="15" rx="2"/>'}};
+const S={user:null,me:null,tab:'meets',authMode:'login',open:null,draft:{},swimmers:[],mine:[],meets:[],sessions:[],signups:[],times:[],coachView:'meets',edit:null,resp:null,editKid:null,teamCode:'',err:''};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=d=>new Date(d+'T12:00');
+const fmt=(d,o)=>D(d).toLocaleDateString('en-US',o||{weekday:'short',month:'short',day:'numeric'});
+const isCoach=()=>S.me?.role==='coach';
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('sm_seen')||'[]'))}catch{}
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)}
+function coachChip(name){const k=COACHES[name]||{c:'var(--mute)',shape:'<circle cx="9" cy="9" r="8"/>'};return `<span class="coach" style="--c:${k.c}"><svg viewBox="0 0 18 18" fill="currentColor">${k.shape}</svg>${esc(name)} on deck</span>`}
+const kids=()=>S.swimmers.filter(s=>S.mine.includes(s.id)&&s.active);
+const sessOf=id=>S.sessions.filter(s=>s.meet_id===id).sort((a,b)=>a.day.localeCompare(b.day)||a.sort-b.sort);
+const signup=(m,k)=>S.signups.find(x=>x.meet_id===m&&x.swimmer_id===k);
+const best=(k,e)=>S.times.find(t=>t.swimmer_id===k&&t.event===e)?.time_text;
+
+async function loadAll(){
+  const q=t=>sb.from(t).select('*');
+  const [p,sw,g,m,se,su,ti]=await Promise.all([sb.from('profiles').select('*').eq('id',S.user.id),q('swimmers'),sb.from('guardians').select('*').eq('profile_id',S.user.id),q('meets'),q('sessions'),q('signups'),q('times')]);
+  const bad=[p,sw,g,m,se,su,ti].find(r=>r.error);
+  if(bad){S.err='Could not load. Check your connection and tap refresh.';return}
+  S.err='';S.me=p.data[0]||null;S.swimmers=sw.data.sort((a,b)=>a.name.localeCompare(b.name));S.mine=g.data.map(x=>x.swimmer_id);
+  S.meets=m.data.sort((a,b)=>a.start_date.localeCompare(b.start_date));S.sessions=se.data;S.signups=su.data;S.times=ti.data;
+  if(isCoach()&&!S.teamCode){const r=await sb.rpc('get_team_code');S.teamCode=r.data||''}
+}
+function draftFor(m,k){const key=m+'|'+k;if(!S.draft[key]){const s=signup(m,k);S.draft[key]={going:s?s.going:null,picks:JSON.parse(JSON.stringify(s?.picks||{})),note:s?.note||''}}return S.draft[key]}
+
+/* ---------- views ---------- */
+function authHTML(){const up=S.authMode==='signup';return `<div class="lanes"></div><main><div class="auth card">
+<h2>Cyclones Meets</h2><p class="mute">Sign your swimmer up for the meets Coach Bobby picks.</p>
+<div class="tabs"><button data-act="mode" data-v="login" class="${up?'':'on'}">Log in</button><button data-act="mode" data-v="signup" class="${up?'on':''}">New account</button></div>
+<form id="authForm">${up?'<label for="a_name">Your name</label><input id="a_name" autocomplete="name" required>':''}
+<label for="a_email">Email</label><input id="a_email" type="email" autocomplete="email" required>
+<label for="a_pw">Password${up?' (8 or more characters)':''}</label><input id="a_pw" type="password" autocomplete="${up?'new-password':'current-password'}" required minlength="8">
+${up?'<label for="a_code">Team code (from your coach)</label><input id="a_code" autocapitalize="characters" required>':''}
+<p class="err" id="authErr"></p><button class="btn" style="width:100%" id="authBtn">${up?'Create account':'Log in'}</button></form>
+${up?'':'<p class="mute" style="margin-top:12px">Forgot your password? Message Coach Bobby.</p>'}</div></main>`}
+
+function statusPill(s){if(!s)return '<span class="pill none">No answer yet</span>';if(!s.going)return '<span class="pill no">Not going</span>';return s.status==='approved'?'<span class="pill ok">✓ Approved by coach</span>':'<span class="pill wait">Waiting for coach</span>'}
+
+function pickerHTML(m,k){const d=draftFor(m.id,k.id),s=signup(m.id,k.id),ss=sessOf(m.id);
+  let h=`<div class="kid"><div class="row"><h3 class="grow">${esc(k.name)}</h3>${statusPill(s)}</div>
+  ${s?.coach_note?`<p class="mute">Coach: ${esc(s.coach_note)}</p>`:''}
+  <div class="yn"><button class="y ${d.going===true?'on':''}" data-act="going" data-m="${m.id}" data-k="${k.id}" data-v="1">✓ Going</button><button class="n ${d.going===false?'on':''}" data-act="going" data-m="${m.id}" data-k="${k.id}" data-v="0">✕ Can't go</button></div>`;
+  if(d.going){h+=ss.length?'<p class="mute">Tap the events to swim. The coach checks them before entries go in.</p>':'<p class="mute">Events are not posted yet.</p>';
+    for(const x of ss){const c=COACHES[x.coach]?.c||'var(--line)',picked=d.picks[x.id]||[];
+      h+=`<div class="sess" style="--c:${c}"><div class="row"><div class="grow"><div class="t">${esc(x.label||fmt(x.day))}</div><div class="mute">${[x.label?fmt(x.day):'',x.warmup?'Warm-up '+esc(x.warmup):'',x.start_time?'Starts '+esc(x.start_time):''].filter(Boolean).join(' · ')}</div></div>${coachChip(x.coach)}</div>
+      <div class="chips">${(x.events||[]).map(e=>`<button class="chip ${picked.includes(e)?'on':''}" data-act="pick" data-m="${m.id}" data-k="${k.id}" data-s="${x.id}" data-e="${esc(e)}">${esc(e)}<small>${esc(best(k.id,e)||'No time yet')}</small></button>`).join('')||'<span class="mute">No events listed</span>'}</div></div>`}}
+  if(d.going!==null)h+=`<label for="n_${m.id}_${k.id}">Note for coach (optional)</label><input id="n_${m.id}_${k.id}" data-note="${m.id}|${k.id}" value="${esc(d.note)}" maxlength="300">
+  <div class="row" style="margin-top:10px"><button class="btn" data-act="save" data-m="${m.id}" data-k="${k.id}">Save for ${esc(k.name.split(' ')[0])}</button></div>`;
+  return h+'</div>'}
+
+function meetCard(m,body){const isNew=!seen.has(m.id),open=S.open===m.id,dl=m.deadline?Math.ceil((D(m.deadline)-new Date())/864e5):null;
+  const days=m.end_date&&m.end_date!==m.start_date?fmt(m.start_date)+' – '+fmt(m.end_date):fmt(m.start_date);
+  return `<div class="card ${open?'open':''}"><div class="row" data-act="open" data-m="${m.id}" style="cursor:pointer" role="button" tabindex="0" aria-expanded="${open}">
+  <div class="datebox"><span>${fmt(m.start_date,{month:'short'})}</span><b>${D(m.start_date).getDate()}</b></div>
+  <div class="grow"><div class="row"><h3 style="margin:0">${esc(m.name)}</h3>${isNew?'<span class="pill new">NEW</span>':''}${m.published?'':'<span class="pill none">Hidden</span>'}</div>
+  <div class="mute">${days}${m.location?' · '+esc(m.location):''}</div>
+  ${m.deadline?`<div class="mute"><b style="color:${dl<0?'var(--no)':dl<=5?'var(--wait)':'var(--go)'}">${dl<0?'Sign-up closed':'Sign up by '+fmt(m.deadline)+(dl<=14?` (${dl} day${dl===1?'':'s'} left)`:'')}</b></div>`:''}</div></div>
+  ${open?`<div style="margin-top:12px">${m.notes?`<p>${esc(m.notes)}</p>`:''}${/^https:\/\//.test(m.info_url||'')?`<p><a href="${esc(m.info_url)}" target="_blank" rel="noopener">Official meet info</a></p>`:''}${body}</div>`:''}</div>`}
+
+function meetsHTML(){const up=S.meets.filter(m=>m.published&&(m.end_date||m.start_date)>=new Date(Date.now()-864e5).toISOString().slice(0,10)),ks=kids();
+  if(!up.length)return '<h2>Meets</h2><div class="card"><h3>No meets posted yet</h3><p class="mute">When the coach adds a meet it shows up here with a red NEW tag.</p></div>';
+  return '<h2>Meets</h2>'+up.map(m=>meetCard(m,ks.length?ks.map(k=>pickerHTML(m,k)).join(''):'<p class="mute">Pick your swimmer first.</p><button class="btn" data-act="tab" data-v="kids">Choose my swimmer</button>')).join('')}
+
+function kidsHTML(){const ks=kids(),rest=S.swimmers.filter(s=>s.active&&!S.mine.includes(s.id));
+  let h='<h2>My swimmers</h2>';
+  if(!ks.length)h+='<div class="card"><p class="mute">Tap your swimmer below to add them to your account.</p></div>';
+  for(const k of ks){const ts=S.times.filter(t=>t.swimmer_id===k.id).sort((a,b)=>EVENTS.indexOf(a.event)-EVENTS.indexOf(b.event));
+    h+=`<div class="card"><div class="row"><h3 class="grow">${esc(k.name)}</h3><button class="btn ghost small" data-act="unlink" data-k="${k.id}">Remove</button></div>
+    <p class="mute">Best times (short course yards). These fill in as entry times.</p>
+    ${ts.length?`<table>${ts.map(t=>`<tr><td>${esc(t.event)}</td><td><b>${esc(t.time_text)}</b></td><td style="text-align:right"><button class="btn ghost small" data-act="deltime" data-id="${t.id}" aria-label="Delete ${esc(t.event)} time">✕</button></td></tr>`).join('')}</table>`:'<p class="mute">No times yet.</p>'}
+    <div class="row" style="margin-top:10px;align-items:flex-end"><div class="grow"><label for="te_${k.id}">Event</label><select id="te_${k.id}">${EVENTS.map(e=>`<option>${e}</option>`).join('')}</select></div>
+    <div class="grow"><label for="tt_${k.id}">Time</label><input id="tt_${k.id}" placeholder="1:05.32" inputmode="decimal"></div><button class="btn" data-act="addtime" data-k="${k.id}">Add</button></div></div>`}
+  if(rest.length)h+=`<div class="card"><h3>Team roster</h3><div class="chips">${rest.map(s=>`<button class="chip" data-act="link" data-k="${s.id}">+ ${esc(s.name)}</button>`).join('')}</div></div>`;
+  else if(!S.swimmers.length)h+='<div class="card"><p class="mute">The coach has not added the roster yet.</p></div>';
+  return h}
+
+/* ---------- coach ---------- */
+function coachHTML(){const v=S.coachView,seg=[['meets','Meets'],['roster','Roster'],['times','Import times']];
+  let h=`<h2>Coach</h2><div class="seg">${seg.map(([k,l])=>`<button class="btn small ${v===k?'':'ghost'}" data-act="cview" data-v="${k}">${l}</button>`).join('')}</div>`;
+  if(v==='roster')return h+rosterHTML();
+  if(v==='times')return h+`<div class="card"><h3>Import times</h3><p class="mute">Paste one per line: Swimmer name, Event, Time. Example: Sam Lee, 50 Free, 34.21</p><textarea id="timesPaste" placeholder="Sam Lee, 50 Free, 34.21"></textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="importtimes">Import</button></div><p class="mute" id="importOut"></p></div>`;
+  if(S.edit)return h+editHTML();
+  if(S.resp)return h+respHTML();
+  h+=`<div class="card"><div class="row"><div class="grow"><b>Team code for parents</b><div style="font-size:22px;letter-spacing:1px">${esc(S.teamCode||'—')}</div></div><button class="btn ghost small" data-act="copy" data-t="${esc(S.teamCode)}">Copy</button></div></div>
+  <button class="btn" data-act="newmeet" style="width:100%;margin-bottom:12px">+ Add a meet</button>`;
+  for(const m of S.meets){const act=S.swimmers.filter(s=>s.active),su=S.signups.filter(x=>x.meet_id===m.id),go=su.filter(x=>x.going),pend=go.filter(x=>x.status==='pending').length;
+    h+=`<div class="card"><h3>${esc(m.name)}</h3><div class="mute">${fmt(m.start_date)}${m.published?'':' · Hidden from parents'}</div>
+    <div class="row" style="margin:8px 0"><span class="pill ok">${go.length} going</span><span class="pill no">${su.length-go.length} not going</span><span class="pill none">${Math.max(0,act.length-su.length)} no answer</span>${pend?`<span class="pill wait">${pend} to approve</span>`:''}</div>
+    <div class="row"><button class="btn small" data-act="resp" data-m="${m.id}">Sign-ups</button><button class="btn ghost small" data-act="editmeet" data-m="${m.id}">Edit meet</button><button class="btn ghost small" data-act="groupme" data-m="${m.id}">Copy GroupMe message</button></div></div>`}
+  return h}
+
+function editHTML(){const e=S.edit,m=e.meet,f=(k,l,t='text',x='')=>`<div><label for="m_${k}">${l}</label><input id="m_${k}" type="${t}" data-bm="${k}" value="${esc(m[k]??'')}" ${x}></div>`;
+  let h=`<div class="card"><h3>${m.id?'Edit meet':'New meet'}</h3>${f('name','Meet name')}${f('location','Pool / location')}
+  <div class="grid2">${f('start_date','First day','date')}${f('end_date','Last day','date')}</div><div class="grid2">${f('deadline','Parents sign up by','date')}${f('info_url','Meet info link','url','placeholder="https://"')}</div>
+  <label for="m_notes">Notes for parents</label><textarea id="m_notes" data-bm="notes">${esc(m.notes??'')}</textarea>
+  <label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink)"><input type="checkbox" data-bm="published" ${m.published?'checked':''} style="width:22px;min-height:22px"> Show to parents</label></div>`;
+  e.sessions.forEach((x,i)=>{h+=`<div class="card sess" style="--c:${COACHES[x.coach]?.c}"><div class="row"><h3 class="grow">Session ${i+1}</h3><button class="btn danger small" data-act="delsess" data-i="${i}">Remove</button></div>
+    <div class="grid2"><div><label for="s_day_${i}">Day</label><input id="s_day_${i}" type="date" data-bs="${i}:day" value="${esc(x.day||'')}"></div><div><label for="s_label_${i}">Name (optional)</label><input id="s_label_${i}" data-bs="${i}:label" value="${esc(x.label||'')}" placeholder="Friday evening"></div></div>
+    <div class="grid2"><div><label for="s_w_${i}">Warm-up</label><input id="s_w_${i}" data-bs="${i}:warmup" value="${esc(x.warmup||'')}" placeholder="5:00 PM"></div><div><label for="s_st_${i}">Meet starts</label><input id="s_st_${i}" data-bs="${i}:start_time" value="${esc(x.start_time||'')}" placeholder="6:00 PM"></div></div>
+    <label>Who is on deck</label><div class="row">${Object.keys(COACHES).map(c=>`<button class="chip ${x.coach===c?'on':''}" data-act="scoach" data-i="${i}" data-v="${c}" style="${x.coach===c?`background:${COACHES[c].c};border-color:${COACHES[c].c}`:''}">${c}</button>`).join('')}</div>
+    <label>Events offered</label>${Object.entries(STROKES).map(([s,ds])=>`<div class="row" style="margin-bottom:6px"><b style="width:56px">${s}</b>${ds.map(d=>{const ev=d+' '+s;return `<button class="chip tiny ${x.events.includes(ev)?'on':''}" data-act="sevent" data-i="${i}" data-e="${ev}">${d}</button>`}).join('')}</div>`).join('')}</div>`});
+  return h+`<button class="btn ghost" data-act="addsess" style="width:100%;margin-bottom:12px">+ Add a session</button>
+  <div class="row"><button class="btn go grow" data-act="savemeet">Save meet</button><button class="btn ghost" data-act="canceledit">Cancel</button>${m.id?'<button class="btn danger" data-act="delmeet">Delete</button>':''}</div>
+  ${e.confirmDel?'<div class="card" style="margin-top:12px"><b>Delete this meet and all its sign-ups?</b><div class="row" style="margin-top:8px"><button class="btn danger" data-act="delmeet2">Yes, delete</button><button class="btn ghost" data-act="canceldel">Keep it</button></div></div>':''}`}
+
+function entryText(m){const ss=sessOf(m.id),go=S.signups.filter(x=>x.meet_id===m.id&&x.going),ok=go.filter(x=>x.status==='approved'),pend=go.length-ok.length;
+  let t=`${m.name} — Unattached entries (${fmt(m.start_date)})\n`+(pend?`NOTE: ${pend} swimmer(s) still waiting for approval are not listed.\n`:'');
+  for(const su of ok){const k=S.swimmers.find(s=>s.id===su.swimmer_id);if(!k)continue;
+    t+=`\n${k.name}${k.gender?' ('+k.gender+')':''}${k.birth_year?' born '+k.birth_year:''} — USA Swimming ID: ${k.usa_id||'MISSING'}\n`;
+    for(const x of ss){const p=(su.picks||{})[x.id]||[];if(p.length)t+=`  ${x.label||fmt(x.day)}: ${p.map(e=>e+' '+(best(k.id,e)||'NT')).join(', ')}\n`}}
+  return t}
+
+function respHTML(){const m=S.meets.find(x=>x.id===S.resp);if(!m){S.resp=null;return ''}const ss=sessOf(m.id),act=S.swimmers.filter(s=>s.active);
+  let h=`<button class="btn ghost small" data-act="back">← All meets</button><h3 style="margin-top:12px">${esc(m.name)} sign-ups</h3>`;
+  const pend=S.signups.filter(x=>x.meet_id===m.id&&x.going&&x.status==='pending');
+  if(pend.length)h+=`<button class="btn go" data-act="approveall" style="width:100%;margin-bottom:12px">✓ Approve all ${pend.length} waiting</button>`;
+  for(const k of act){const su=signup(m.id,k.id);
+    h+=`<div class="card"><div class="row"><h3 class="grow">${esc(k.name)}</h3>${statusPill(su)}</div>`;
+    if(su?.going)h+=ss.map(x=>{const p=(su.picks||{})[x.id]||[];return p.length?`<div class="sess" style="--c:${COACHES[x.coach]?.c}"><b>${esc(x.label||fmt(x.day))}</b> · ${coachChip(x.coach)}<div>${p.map(e=>esc(e)+' <span class="mute">'+esc(best(k.id,e)||'NT')+'</span>').join(', ')}</div></div>`:''}).join('')||'<p class="mute">Going, no events picked.</p>';
+    if(su?.note)h+=`<p class="mute">Parent note: ${esc(su.note)}</p>`;
+    h+=`<div class="row" style="margin-top:8px">${su?.going&&su.status==='pending'?`<button class="btn go small" data-act="approve" data-id="${su.id}">✓ Approve</button>`:''}${su?.status==='approved'&&su.going?`<button class="btn ghost small" data-act="unapprove" data-id="${su.id}">Undo approve</button>`:''}<button class="btn ghost small" data-act="editkid" data-k="${k.id}">${S.editKid===k.id?'Close':'Change events'}</button></div>`;
+    if(S.editKid===k.id)h+=pickerHTML(m,k);
+    h+='</div>'}
+  if(!act.length)h+='<div class="card"><p class="mute">Add swimmers in Roster first.</p></div>';
+  return h+`<div class="card"><div class="row"><h3 class="grow">Entry list for the Entries Chair</h3><button class="btn small" data-act="copyentries" data-m="${m.id}">Copy</button></div><pre id="entries">${esc(entryText(m))}</pre></div>`}
+
+function rosterHTML(){return `<div class="card"><h3>Add a swimmer</h3><label for="r_name">Name</label><input id="r_name" placeholder="First and last name">
+  <div class="grid2"><div><label for="r_year">Birth year</label><input id="r_year" inputmode="numeric" placeholder="2015"></div><div><label for="r_gender">Gender for entries</label><select id="r_gender"><option value="">—</option><option value="F">Girl</option><option value="M">Boy</option></select></div></div>
+  <label for="r_usa">USA Swimming ID (can add later)</label><input id="r_usa"><div class="row" style="margin-top:10px"><button class="btn" data-act="addswimmer">Add swimmer</button></div></div>
+  <div class="card"><h3>Roster (${S.swimmers.filter(s=>s.active).length})</h3>${S.swimmers.length?`<div class="scroll"><table>${S.swimmers.map(s=>`<tr style="${s.active?'':'opacity:.5'}"><td><b>${esc(s.name)}</b><div class="mute">${esc([s.gender,s.birth_year].filter(Boolean).join(' · '))}</div></td><td><input aria-label="USA Swimming ID for ${esc(s.name)}" data-usa="${s.id}" value="${esc(s.usa_id||'')}" placeholder="USA ID" style="min-width:130px"></td><td><button class="btn ghost small" data-act="toggleswimmer" data-k="${s.id}">${s.active?'Hide':'Restore'}</button></td></tr>`).join('')}</table></div>`:'<p class="mute">No swimmers yet. Add your first one above.</p>'}</div>`}
+
+/* ---------- shell ---------- */
+const ICON={meets:'<path d="M3 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><circle cx="16" cy="6" r="2"/>',kids:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',coach:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6"/>'};
+function render(){const app=$('#app');
+  if(!S.user){app.innerHTML=authHTML();return}
+  if(!S.me){app.innerHTML=`<main><div class="card"><p>${esc(S.err||'Your account is not set up yet.')}</p><div class="row"><button class="btn" data-act="refresh">Try again</button><button class="btn ghost" data-act="logout">Log out</button></div></div></main>`;return}
+  const tabs=[['meets','Meets'],['kids','My swimmers']];if(isCoach())tabs.push(['coach','Coach']);
+  const nNew=S.meets.filter(m=>m.published&&!seen.has(m.id)).length;
+  const y=window.scrollY;
+  app.innerHTML=`<header><h1>Cyclones Meets</h1><span class="who">${esc(S.me.name)}</span><button data-act="refresh" aria-label="Refresh">↻</button><button data-act="logout">Log out</button></header><div class="lanes"></div>
+  <main>${S.err?`<div class="card err">${esc(S.err)}</div>`:''}${S.tab==='coach'&&isCoach()?coachHTML():S.tab==='kids'?kidsHTML():meetsHTML()}</main>
+  <nav>${tabs.map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-act="tab" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${ICON[k]}</svg>${l}${k==='meets'&&nNew?`<span class="dot">${nNew}</span>`:''}</button>`).join('')}</nav>`;
+  window.scrollTo(0,y)}
+async function refresh(){await loadAll();render()}
+const ok=(r,msg)=>{if(r.error){toast('Could not save. Try again.');return false}if(msg)toast(msg);return true};
+
+/* ---------- actions ---------- */
+const A={
+  mode:d=>{S.authMode=d.v;render()},
+  tab:d=>{S.tab=d.v;render();window.scrollTo(0,0)},
+  refresh:async()=>{await refresh();toast('Up to date')},
+  logout:async()=>{await sb.auth.signOut();S.user=S.me=null;S.draft={};S.dirty=0;S.tab='meets';S.coachView='meets';S.edit=S.resp=S.editKid=S.open=null;S.teamCode='';render()},
+  open:d=>{S.open=S.open===d.m?null:d.m;if(!seen.has(d.m)){seen.add(d.m);try{localStorage.setItem('sm_seen',JSON.stringify([...seen]))}catch{}}render()},
+  going:d=>{draftFor(d.m,d.k).going=d.v==='1';S.dirty=1;render()},
+  pick:d=>{const p=draftFor(d.m,d.k).picks,a=p[d.s]||(p[d.s]=[]),i=a.indexOf(d.e);i<0?a.push(d.e):a.splice(i,1);S.dirty=1;render()},
+  save:async d=>{const dr=draftFor(d.m,d.k);if(dr.going===null)return;const valid=new Set(sessOf(d.m).map(s=>s.id)),picks={};
+    if(dr.going)for(const[k,v]of Object.entries(dr.picks))if(valid.has(k)&&v.length)picks[k]=v;
+    const r=await sb.from('signups').upsert({meet_id:d.m,swimmer_id:d.k,going:dr.going,picks,note:dr.note||null},{onConflict:'meet_id,swimmer_id'});
+    if(ok(r,isCoach()?'Saved':'Saved. Coach will review.')){delete S.draft[d.m+'|'+d.k];S.dirty=0;await refresh()}},
+  link:async d=>{if(ok(await sb.from('guardians').insert({profile_id:S.user.id,swimmer_id:d.k}),'Added'))await refresh()},
+  unlink:async d=>{if(ok(await sb.from('guardians').delete().eq('profile_id',S.user.id).eq('swimmer_id',d.k),'Removed'))await refresh()},
+  addtime:async d=>{const e=$('#te_'+d.k).value,t=$('#tt_'+d.k).value.trim();if(!/^(\d{1,2}:)?\d{1,2}\.\d{2}$/.test(t)){toast('Type the time like 34.21 or 1:05.32');return}
+    if(ok(await sb.from('times').upsert({swimmer_id:d.k,event:e,course:'SCY',time_text:t,source:'parent'},{onConflict:'swimmer_id,event,course'}),'Time saved'))await refresh()},
+  deltime:async d=>{if(ok(await sb.from('times').delete().eq('id',d.id)))await refresh()},
+  copy:d=>copyText(d.t),
+  cview:d=>{S.coachView=d.v;S.edit=S.resp=null;render()},
+  newmeet:()=>{S.edit={meet:{name:'',location:'',start_date:'',end_date:'',deadline:'',info_url:'',notes:'',published:true},sessions:[],removed:[]};render()},
+  editmeet:d=>{const m=S.meets.find(x=>x.id===d.m);S.edit={meet:{...m},sessions:sessOf(d.m).map(s=>({...s,events:[...(s.events||[])]})),removed:[]};render()},
+  canceledit:()=>{S.edit=null;render()},
+  addsess:()=>{const e=S.edit;e.sessions.push({day:e.sessions.at(-1)?.day||e.meet.start_date||'',label:'',warmup:'',start_time:'',coach:'Bobby',events:[]});render()},
+  delsess:d=>{const x=S.edit.sessions.splice(+d.i,1)[0];if(x.id)S.edit.removed.push(x.id);render()},
+  scoach:d=>{S.edit.sessions[+d.i].coach=d.v;render()},
+  sevent:d=>{const a=S.edit.sessions[+d.i].events,i=a.indexOf(d.e);i<0?a.push(d.e):a.splice(i,1);a.sort((x,y)=>EVENTS.indexOf(x)-EVENTS.indexOf(y));render()},
+  savemeet:async()=>{const e=S.edit,m=e.meet;if(!m.name.trim()||!m.start_date){toast('Add a meet name and first day');return}
+    if(e.sessions.some(s=>!s.day)){toast('Every session needs a day');return}
+    const row={name:m.name.trim(),location:m.location||null,start_date:m.start_date,end_date:m.end_date||null,deadline:m.deadline||null,info_url:m.info_url||null,notes:m.notes||null,published:!!m.published};
+    let id=m.id;
+    if(id){if(!ok(await sb.from('meets').update(row).eq('id',id)))return}
+    else{const r=await sb.from('meets').insert(row).select();if(!ok(r))return;id=r.data[0].id;seen.add(id)}
+    for(const rid of e.removed)await sb.from('sessions').delete().eq('id',rid);
+    for(const[i,s]of e.sessions.entries()){const sr={meet_id:id,day:s.day,label:s.label||null,warmup:s.warmup||null,start_time:s.start_time||null,coach:s.coach,events:s.events,sort:i};
+      const r=s.id?await sb.from('sessions').update(sr).eq('id',s.id):await sb.from('sessions').insert(sr);if(!ok(r))return}
+    S.edit=null;toast('Meet saved');await refresh()},
+  delmeet:()=>{S.edit.confirmDel=true;render()},canceldel:()=>{S.edit.confirmDel=false;render()},
+  delmeet2:async()=>{if(ok(await sb.from('meets').delete().eq('id',S.edit.meet.id),'Meet deleted')){S.edit=null;await refresh()}},
+  resp:d=>{S.resp=d.m;S.editKid=null;render();window.scrollTo(0,0)},
+  back:()=>{S.resp=null;render()},
+  editkid:d=>{S.editKid=S.editKid===d.k?null:d.k;render()},
+  approve:async d=>{if(ok(await sb.from('signups').update({status:'approved'}).eq('id',d.id),'Approved'))await refresh()},
+  unapprove:async d=>{if(ok(await sb.from('signups').update({status:'pending'}).eq('id',d.id)))await refresh()},
+  approveall:async()=>{if(ok(await sb.from('signups').update({status:'approved'}).eq('meet_id',S.resp).eq('going',true),'All approved'))await refresh()},
+  copyentries:d=>copyText(entryText(S.meets.find(m=>m.id===d.m))),
+  groupme:d=>{const m=S.meets.find(x=>x.id===d.m);copyText(`New swim meet posted: ${m.name}, ${fmt(m.start_date)}${m.location?' at '+m.location:''}.${m.deadline?' Sign up by '+fmt(m.deadline)+'.':''}\nTell me if your swimmer is going and pick events here: ${location.origin+location.pathname}\nFirst time? Tap "New account" and use team code ${S.teamCode}`)},
+  addswimmer:async()=>{const name=$('#r_name').value.trim(),y=parseInt($('#r_year').value)||null;if(!name){toast('Type the swimmer name');return}
+    if(ok(await sb.from('swimmers').insert({name,birth_year:y,gender:$('#r_gender').value||null,usa_id:$('#r_usa').value.trim()||null}),'Swimmer added'))await refresh()},
+  toggleswimmer:async d=>{const s=S.swimmers.find(x=>x.id===d.k);if(ok(await sb.from('swimmers').update({active:!s.active}).eq('id',s.id)))await refresh()},
+  importtimes:async()=>{const lines=$('#timesPaste').value.split('\n').map(l=>l.trim()).filter(Boolean),rows=[],skip=[];
+    for(const l of lines){const p=l.split(/[,\t]/).map(x=>x.trim());const k=S.swimmers.find(s=>s.name.toLowerCase()===(p[0]||'').toLowerCase()),e=EVENTS.find(x=>x.toLowerCase()===(p[1]||'').toLowerCase().replace(/freestyle/,'free').replace(/backstroke/,'back').replace(/breaststroke/,'breast').replace(/butterfly/,'fly'));
+      if(k&&e&&/^(\d{1,2}:)?\d{1,2}\.\d{2}$/.test(p[2]||''))rows.push({swimmer_id:k.id,event:e,course:'SCY',time_text:p[2],source:'coach import'});else skip.push(l)}
+    if(rows.length&&!ok(await sb.from('times').upsert(rows,{onConflict:'swimmer_id,event,course'})))return;
+    await loadAll();const msg=`Imported ${rows.length}.`+(skip.length?` Skipped ${skip.length}: ${skip.join(' | ')}`:'');render();$('#importOut').textContent=msg}
+};
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch{toast('Could not copy. Select the text and copy it.')}}
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=A[el.dataset.act];if(f){if(el.tagName==='BUTTON')e.preventDefault();f(el.dataset,el)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[role=button][data-act]'))e.target.click()});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+  if(d.bm)S.edit.meet[d.bm]=t.type==='checkbox'?t.checked:t.value;
+  else if(d.bs){const[i,k]=d.bs.split(':');S.edit.sessions[+i][k]=t.value}
+  else if(d.note){const[m,k]=d.note.split('|');draftFor(m,k).note=t.value;S.dirty=1}});
+document.addEventListener('change',async e=>{const id=e.target.dataset.usa;if(id){if(ok(await sb.from('swimmers').update({usa_id:e.target.value.trim()||null}).eq('id',id),'ID saved')){const s=S.swimmers.find(x=>x.id===id);if(s)s.usa_id=e.target.value.trim()||null}}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='authForm')return;e.preventDefault();const err=$('#authErr'),btn=$('#authBtn');err.textContent='';btn.disabled=true;
+  const email=$('#a_email').value.trim(),password=$('#a_pw').value;
+  try{if(S.authMode==='signup'){const r=await fetch(SB_URL+'/functions/v1/signup',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({email,password,name:$('#a_name').value,code:$('#a_code').value})});
+      const j=await r.json().catch(()=>({}));if(!r.ok){err.textContent=j.error||'Could not create the account.';btn.disabled=false;return}}
+    const r=await sb.auth.signInWithPassword({email,password});
+    if(r.error){err.textContent='That email and password do not match.';btn.disabled=false;return}
+    S.user=r.data.user;await refresh();if(!kids().length&&!isCoach()){S.tab='kids';render()}
+  }catch{err.textContent='No connection. Try again.';btn.disabled=false}});
+
+(async()=>{const{data}=await sb.auth.getSession();S.user=data?.session?.user||null;if(S.user)await loadAll();render()})();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.user&&!S.edit&&!S.dirty){S.draft={};refresh()}});
+</script>
+</body>
+</html>
